@@ -1,0 +1,98 @@
+[
+  {
+    "id": "2",
+    "from": "İstanbul",
+    "to": "Ankara",
+    "departureTime": "14:00",
+    "arrivalTime": "20:30",
+    "price": 120,
+    "busCompany": "Ulusoy",
+    "availableSeats": 44,
+    "totalSeats": 50,
+    "date": "2025-09-14"
+  },
+  {
+    "id": "3",
+    "from": "İstanbul",
+    "to": "İzmir",
+    "departureTime": "09:30",
+    "arrivalTime": "18:00",
+    "price": 150,
+    "busCompany": "Kamil Koç",
+    "availableSeats": 47,
+    "totalSeats": 50,
+    "date": "2025-10-14"
+  },
+  {
+    "id": "4",
+    "from": "İstanbul",
+    "to": "İzmir",
+    "departureTime": "22:00",
+    "arrivalTime": "06:30",
+    "price": 130,
+    "busCompany": "Pamukkale",
+    "availableSeats": 47,
+    "totalSeats": 50,
+    "date": "2025-10-14"
+  },
+  {
+    "id": "5",
+    "from": "Ankara",
+    "to": "İzmir",
+    "departureTime": "10:00",
+    "arrivalTime": "18:30",
+    "price": 110,
+    "busCompany": "Metro Turizm",
+    "availableSeats": 48,
+    "totalSeats": 50,
+    "date": "2025-11-14"
+  },
+  {
+    "id": "6",
+    "from": "Ankara",
+    "to": "Antalya",
+    "departureTime": "07:30",
+    "arrivalTime": "16:00",
+    "price": 140,
+    "busCompany": "Ulusoy",
+    "availableSeats": 50,
+    "totalSeats": 50,
+    "date": "2025-09-14"
+  },
+  {
+    "id": "7",
+    "from": "İzmir",
+    "to": "Antalya",
+    "departureTime": "11:00",
+    "arrivalTime": "17:30",
+    "price": 90,
+    "busCompany": "Kamil Koç",
+    "availableSeats": 49,
+    "totalSeats": 50,
+    "date": "2025-09-14"
+  },
+  {
+    "id": "9",
+    "from": "İzmir",
+    "to": "Antalya",
+    "departureTime": "13:00",
+    "arrivalTime": "19:30",
+    "price": 90,
+    "busCompany": "Kamil Koç",
+    "availableSeats": 49,
+    "totalSeats": 50,
+    "date": "2025-09-14"
+  },
+  {
+    "id": "8",
+    "from": "İstanbul",
+    "to": "Antalya",
+    "departureTime": "20:00",
+    "arrivalTime": "08:00",
+    "price": 180,
+    "busCompany": "Pamukkale",
+    "availableSeats": 47,
+    "totalSeats": 50,
+    "date": "2025-10-14"
+  }
+]

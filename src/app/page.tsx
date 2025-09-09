@@ -1,103 +1,218 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  Card,
+  Typography,
+  Button,
+  Row,
+  Col,
+  Select,
+  DatePicker,
+  Spin,
+  message
+} from 'antd';
+import {
+  SearchOutlined,
+  LogoutOutlined,
+} from '@ant-design/icons';
+import { useAuth } from '@/contexts/AuthContext';
+import { useTrip } from '@/contexts/TripContext';
+import dayjs from 'dayjs';
+
+const { Title, Text } = Typography;
+const { Option } = Select;
+
+export default function HomePage() {
+  const router = useRouter();
+  const { user, logout, isAuthenticated, loading } = useAuth();
+  const { loading: tripsLoading, loadTrips } = useTrip();
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchForm, setSearchForm] = useState<{
+    from: string;
+    to: string;
+    date: dayjs.Dayjs | null;
+  }>({
+    from: '',
+    to: '',
+    date: null,
+  });
+
+  const cities = [
+    'İstanbul',
+    'Ankara',
+    'İzmir',
+    'Bursa',
+    'Antalya',
+    'Adana',
+    'Gaziantep',
+    'Konya',
+    'Trabzon',
+    'Eskişehir'
+  ];
+
+
+
+  // Redirect if not authenticated
+  useEffect(() => {
+    if (!loading && !isAuthenticated) {
+      router.push('/login');
+    }
+  }, [isAuthenticated, loading, router]);
+
+  // Load bus trips data
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadTrips();
+    }
+  }, [isAuthenticated]);
+
+  const handleSearch = () => {
+    // Check if all required fields are filled
+    if (!searchForm.from || !searchForm.to || !searchForm.date) {
+      message.warning('Lütfen nereden, nereye ve tarih bilgilerini giriniz');
+      return;
+    }
+
+    // Build query parameters for the inquiry page
+    const params = new URLSearchParams();
+    params.append('from', searchForm.from);
+    params.append('to', searchForm.to);
+    params.append('date', searchForm.date.format('YYYY-MM-DD'));
+
+    // Redirect to inquiry page with search parameters
+    router.push(`/inquiry?${params.toString()}`);
+  };
+
+
+  const handleLogout = () => {
+    logout();
+    message.success('Başarıyla çıkış yapıldı');
+    router.push('/login');
+  };
+
+
+  if (loading || tripsLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Spin size="large" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <Title level={3} className="mb-0">Otobüs Satış Uygulaması</Title>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Text>Hoş geldiniz, {user?.firstName} {user?.lastName}</Text>
+              <Button
+                icon={<LogoutOutlined />}
+                onClick={handleLogout}
+                type="text"
+              >
+                Çıkış
+              </Button>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Search Section */}
+        <Card className="mb-8">
+          <Title level={4} className="mb-4">Sefer Ara</Title>
+          <Row gutter={16} align="bottom">
+            <Col xs={24} sm={8} md={6}>
+              <Text strong>Nereden</Text>
+              <Select
+                placeholder="Kalkış şehri seçin"
+                value={searchForm.from || undefined}
+                onChange={(value) =>
+                  setSearchForm((prev) => ({ ...prev, from: value }))
+                }
+                showSearch
+                allowClear
+                className="w-full"
+              >
+                {cities.map((city) => (
+                  <Option key={city} value={city}>
+                    {city}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+
+            <Col xs={24} sm={8} md={6}>
+              <Text strong>Nereye</Text>
+              <Select
+                placeholder="Varış şehri seçin"
+                value={searchForm.to || undefined}
+                onChange={(value) =>
+                  setSearchForm((prev) => ({ ...prev, to: value }))
+                }
+                showSearch
+                allowClear
+                className="w-full"
+              >
+                {cities.map((city) => (
+                  <Option key={city} value={city}>
+                    {city}
+                  </Option>
+                ))}
+              </Select>
+            </Col>
+
+            <Col xs={24} sm={8} md={6}>
+              <Text strong>Tarih</Text>
+              <DatePicker
+                className="w-full"
+                placeholder="Tarih seçin"
+                value={searchForm.date}
+                onChange={(date) => setSearchForm((prev) => ({ ...prev, date }))}
+                format="DD/MM/YYYY"
+                disabledDate={(current) => current && current < dayjs().startOf('day')}
+              />
+            </Col>
+
+            <Col xs={24} sm={24} md={6}>
+              <Button
+                type="primary"
+                icon={<SearchOutlined />}
+                onClick={handleSearch}
+                loading={searchLoading}
+                className="w-full"
+                size="large"
+              >
+                Ara
+              </Button>
+            </Col>
+          </Row>
+
+        </Card>
+
+        {/* Welcome Message */}
+        <Card className="mt-8">
+          <div className="text-center py-8">
+            <Title level={2} className="text-gray-600">
+              Otobüs Bileti Arama
+            </Title>
+            <Text className="text-lg text-gray-500">
+              Yukarıdaki formu doldurarak sefer aramaya başlayabilirsiniz
+            </Text>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

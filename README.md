@@ -1,8 +1,30 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
 
+
+## Technologies Used
+Uygulama geliştirme sırasında aşağıdaki paketlerden yararlanılmıştır.
+* [React](https://react.dev/)
+* [Next.js](https://nextjs.org/)
+* [TypeScript](https://www.typescriptlang.org/)
+* [Ant Desing](https://ant.design/)
+
+## Getting Started
 First, run the development server:
+
+```bash
+
+npm install
+# or
+yarn install
+# or
+pnpm install
+# or
+bun install
+
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
