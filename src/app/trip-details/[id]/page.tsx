@@ -8,7 +8,6 @@ import {
   Button,
   Row,
   Col,
-  Space,
   Divider,
   Tag,
   Spin,
@@ -370,7 +369,6 @@ export default function TripDetailsPage() {
                 <div className="max-w-lg mx-auto">
                   {Array.from({ length: Math.ceil(seats.length / 4) }, (_, rowIndex) => (
                     <div key={rowIndex} className="flex justify-between items-center mb-4">
-                      {/* Left side - 2 seats */}
                       <div className="flex space-x-2">
                         {seats
                           .filter(seat => seat.row === rowIndex + 1 && (seat.column === 1 || seat.column === 2))

@@ -52,7 +52,6 @@ export const BookingProvider: React.FC<BookingProviderProps> = ({ children }) =>
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Create a new booking
   const createBooking = useCallback((tripId: string, seats: Seat[], passengerInfo: any, totalPrice: number) => {
     const seatGenders: Record<string, 'male' | 'female'> = seats.reduce((acc, seat) => {
       acc[seat.id] = (seat.gender as 'male' | 'female') || passengerInfo.gender;

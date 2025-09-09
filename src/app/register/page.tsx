@@ -17,7 +17,6 @@ export default function RegisterPage() {
   const { register, loading, error, isAuthenticated } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       router.push('/');
@@ -27,7 +26,6 @@ export default function RegisterPage() {
   const onFinish = async (values: any) => {
     setIsSubmitting(true);
     
-    // Format birth date
     const formattedValues = {
       ...values,
       birthDate: values.birthDate.format('YYYY-MM-DD'),

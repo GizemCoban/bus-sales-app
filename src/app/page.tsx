@@ -54,14 +54,12 @@ export default function HomePage() {
 
 
 
-  // Redirect if not authenticated
   useEffect(() => {
     if (!loading && !isAuthenticated) {
       router.push('/login');
     }
   }, [isAuthenticated, loading, router]);
 
-  // Load bus trips data
   useEffect(() => {
     if (isAuthenticated) {
       loadTrips();
@@ -69,19 +67,16 @@ export default function HomePage() {
   }, [isAuthenticated]);
 
   const handleSearch = () => {
-    // Check if all required fields are filled
     if (!searchForm.from || !searchForm.to || !searchForm.date) {
       message.warning('Lütfen nereden, nereye ve tarih bilgilerini giriniz');
       return;
     }
 
-    // Build query parameters for the inquiry page
     const params = new URLSearchParams();
     params.append('from', searchForm.from);
     params.append('to', searchForm.to);
     params.append('date', searchForm.date.format('YYYY-MM-DD'));
 
-    // Redirect to inquiry page with search parameters
     router.push(`/inquiry?${params.toString()}`);
   };
 
@@ -107,7 +102,6 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
@@ -129,7 +123,6 @@ export default function HomePage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Search Section */}
         <Card className="mb-8">
           <Title level={4} className="mb-4">Sefer Ara</Title>
           <Row gutter={16} align="bottom">
@@ -198,10 +191,8 @@ export default function HomePage() {
               </Button>
             </Col>
           </Row>
-
         </Card>
 
-        {/* Welcome Message */}
         <Card className="mt-8">
           <div className="text-center py-8">
             <Title level={2} className="text-gray-600">
